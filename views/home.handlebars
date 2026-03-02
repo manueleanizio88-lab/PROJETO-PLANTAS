@@ -1,0 +1,40 @@
+<div class="plantas-grid">
+    {{#each plantas}}
+    <div class="planta-card">
+        <a href="/produto/{{this.id}}" class="card-link">
+            <div class="card-image">
+                <img src="{{this.imagem}}" alt="{{this.nome}}">
+            </div>
+        </a>
+
+        <div class="card-info">
+            <a href="/produto/{{this.id}}" class="title-link">
+                <h3>{{this.nome}}</h3>
+            </a>
+            
+            <div class="card-meta">
+                <span class="planta-preco">R$ {{this.preco}}</span>
+            </div>
+
+            <form action="/carrinho/adicionar/{{this.id}}" method="POST">
+                <input type="hidden" name="qtd" value="1">
+                <button type="submit" class="btn-comprar">Adicionar ao Carrinho</button>
+            </form>
+        </div>
+    </div>
+    {{/each}}
+</div>
+
+<div class="pagination">
+    {{#if temPaginaAnterior}}
+    <a href="/?page={{paginaAnterior}}{{#if queryCategoria}}&categoria={{queryCategoria}}{{/if}}{{#if queryBusca}}&busca={{queryBusca}}{{/if}}" class="page-link">&laquo; Anterior</a>
+    {{/if}}
+
+    {{#for 1 totalPaginas 1}}
+    <a href="/?page={{this}}{{#if queryCategoria}}&categoria={{queryCategoria}}{{/if}}{{#if queryBusca}}&busca={{queryBusca}}{{/if}}" class="page-link {{#ifEquals this ../paginaAtual}}active{{/ifEquals}}">{{this}}</a>
+    {{/for}}
+
+    {{#if temProximaPagina}}
+    <a href="/?page={{proximaPagina}}{{#if queryCategoria}}&categoria={{queryCategoria}}{{/if}}{{#if queryBusca}}&busca={{queryBusca}}{{/if}}" class="page-link">Próxima &raquo;</a>
+    {{/if}}
+</div>

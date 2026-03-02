@@ -1,0 +1,44 @@
+<div class="produto-detalhado">
+    <a href="/" class="btn-voltar"><i class="bi bi-arrow-left"></i> Voltar para a loja</a>
+    
+    <div class="produto-container">
+        <div class="produto-imagem">
+            <img src="{{planta.imagem}}" alt="{{planta.nome}}">
+        </div>
+
+        <div class="produto-info">
+            <span class="tag-categoria">{{planta.categoria}}</span>
+            <h1>{{planta.nome}}</h1>
+            <p class="tamanho">Tamanho: <strong>{{planta.tamanho}}</strong></p>
+            
+            <div class="preco-venda">
+                <span class="moeda">R$</span>
+                <span class="valor">{{planta.preco}}</span>
+            </div>
+
+            <p class="estoque-aviso">
+                {{#if planta.estoque}}
+                    <i class="bi bi-check-circle-fill"></i> Em estoque ({{planta.estoque}} unidades)
+                {{else}}
+                    <i class="bi bi-x-circle-fill"></i> Esgotado
+                {{/if}}
+            </p>
+
+            <button class="btn-comprar-grande">Adicionar ao Carrinho</button>
+
+            <div class="descricao-box">
+                <h3>Sobre a planta:</h3>
+                <p>{{planta.descricao}}</p>
+            </div>
+
+            <div class="cuidados-box">
+                <h3><i class="bi bi-flower1"></i> Cuidados básicos:</h3>
+                <ul>
+                    {{#each planta.cuidados}}
+                        <li>{{this}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="produto-wrapper">
+    
+    <div class="produto-imagem-container">
+        <img src="{{planta.imagem}}" alt="{{planta.nome}}">
+    </div>
+
+    <div class="produto-info-container">
+        <nav class="breadcrumb">Home / {{planta.categoria}}</nav>
+        
+        <h1 class="produto-titulo">{{planta.nome}}</h1>
+        <div class="sku">Código: #00{{planta.id}}</div>
+
+        <div class="preco-tag">
+            R$ {{planta.preco}}
+        </div>
+        <div class="parcelas">
+            ou 1x de R$ {{planta.preco}} sem juros no cartão
+        </div>
+
+        <form action="/carrinho/adicionar/{{planta.id}}" method="POST" class="compra-flex">
+            <input type="number" name="qtd" class="qtd-box" value="1" min="1" max="{{planta.estoque}}">
+            <button type="submit" class="btn-comprar-detalhe">COMPRAR</button>
+        </form>
+
+        <div class="descricao-box">
+            <strong>Descrição:</strong>
+            <p>{{planta.descricao}}</p>
+            
+            <span class="disponibilidade {{#if planta.estoque}}em-estoque{{else}}esgotado{{/if}}">
+                {{#if planta.estoque}}
+                    <i class="bi bi-check-circle-fill"></i> Em estoque ({{planta.estoque}} unidades)
+                {{else}}
+                    <i class="bi bi-x-circle-fill"></i> Esgotado
+                {{/if}}
+            </span>
+        </div>
+    </div>
+
+</div>

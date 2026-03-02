@@ -1,0 +1,243 @@
+<div class="cart-stage">
+    <div class="cart-shell">
+        <div class="cart-header">
+            <h1 class="produto-titulo"><i class="bi bi-cart3"></i> Carrinho</h1>
+            <p class="cart-subtitle">Revise seus itens, calcule o frete e finalize com Pix em segundos.</p>
+        </div>
+
+        {{#if compraFinalizada}}
+            <div class="alerta-sucesso">
+                <p><strong>Compra finalizada com sucesso!</strong> Obrigado por comprar na Alma de Planta.</p>
+            </div>
+        {{/if}}
+
+        {{#if carrinhoVazio}}
+            <div class="cart-card cart-empty-card">
+                <p>Seu carrinho está vazio no momento.</p>
+                <a href="/" class="btn-primario btn-continuar">Continuar comprando</a>
+            </div>
+        {{else}}
+            <div class="cart-items-list">
+                {{#each itens}}
+                    <article class="cart-card cart-item-card">
+                        <div class="cart-item-media">
+                            {{#if this.imagem}}
+                                <img src="{{this.imagem}}" alt="{{this.nome}}">
+                            {{else}}
+                                <div class="cart-item-placeholder" aria-hidden="true">Sem imagem</div>
+                            {{/if}}
+                        </div>
+
+                        <div class="cart-item-details">
+                            <span class="cart-item-brand">{{#if this.categoria}}Coleção {{this.categoria}}{{else}}Alma de Planta{{/if}}</span>
+                            <h3>{{this.nome}}</h3>
+                            <span class="cart-item-price-mobile">R$ {{this.subtotalFormatado}}</span>
+                        </div>
+
+                        <div class="cart-item-quantity">
+                            <form action="/carrinho/atualizar/{{this.id}}" method="POST" class="cart-quantity-form">
+                                <label class="sr-only" for="quantidade-{{this.id}}">Quantidade</label>
+                                <div class="qty-selector" data-item-id="{{this.id}}">
+                                    <button type="button" class="qty-btn" data-direction="decrease" aria-label="Diminuir quantidade">
+                                        <span>-</span>
+                                    </button>
+                                    <input id="quantidade-{{this.id}}" type="number" name="quantidade" min="1" value="{{this.quantidade}}" inputmode="numeric">
+                                    <button type="button" class="qty-btn" data-direction="increase" aria-label="Aumentar quantidade">
+                                        <span>+</span>
+                                    </button>
+                                </div>
+                                <button type="submit" class="btn-ghost cart-update-btn">Atualizar</button>
+                            </form>
+                        </div>
+
+                        <div class="cart-item-pricing">
+                            <strong>R$ {{this.subtotalFormatado}}</strong>
+                            <form action="/carrinho/remover/{{this.id}}" method="POST" class="cart-remove-form">
+                                <button type="submit" class="cart-remove-btn" aria-label="Remover item">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                {{/each}}
+            </div>
+
+            <div class="cart-bottom-grid">
+                <section class="cart-card cart-shipping-card">
+                    <div class="cart-card-head">
+                        <h2>Calcular frete</h2>
+                        <p>Informe o CEP para estimar prazo e valor.</p>
+                    </div>
+                    <form action="/carrinho" method="GET" class="cep-form" novalidate>
+                        <label for="cep" class="cep-label">CEP</label>
+                        <div class="cep-input-group">
+                            <input type="text" id="cep" name="cep" placeholder="00000-000" inputmode="numeric" maxlength="9">
+                            <button type="submit" class="btn-primario btn-buscar-cep">Buscar</button>
+                        </div>
+                    </form>
+                    <small class="cep-helper">Exemplo: 01001-000</small>
+                    <div class="cep-feedback" aria-live="polite">
+                        Digite seu CEP e clique em buscar para simular o frete.
+                    </div>
+                </section>
+
+                <section class="cart-card cart-summary-card" data-subtotal="{{subtotalGeral}}">
+                    <div class="cart-card-head">
+                        <h2>Resumo</h2>
+                        <p>Confira os valores antes de finalizar.</p>
+                    </div>
+                    {{#if authEnabled}}
+                        {{#unless currentUser}}
+                    <div class="cart-auth-card" role="status" aria-live="polite">
+                        <div class="cart-auth-copy">
+                            <i class="bi bi-person-circle" aria-hidden="true"></i>
+                            <div>
+                                <strong>Entre ou cadastre-se</strong>
+                                <p>Salve seus dados e ganhe checkout mais rápido.</p>
+                            </div>
+                        </div>
+                        <a href="/auth/google" class="btn-login-cart" aria-label="Entrar ou criar conta com Google">
+                            <i class="bi bi-person" aria-hidden="true"></i>
+                            Entre ou cadastre-se
+                        </a>
+                    </div>
+                        {{/unless}}
+                    {{/if}}
+                    <dl class="cart-summary-list">
+                        <div class="cart-summary-row">
+                            <dt>Subtotal</dt>
+                            <dd>R$ {{subtotalGeralFormatado}}</dd>
+                        </div>
+                        <div class="cart-summary-row">
+                            <dt>Frete</dt>
+                            <dd class="cart-summary-muted cart-summary-frete" data-default-label="A calcular">A calcular</dd>
+                        </div>
+                    </dl>
+                    <div class="cart-total-card">
+                        <div>
+                            <span>Total</span>
+                            <strong class="cart-total-value">R$ {{subtotalGeralFormatado}}</strong>
+                        </div>
+                        <p class="pix-hint">Pague no Pix e ganhe 5% de desconto imediato.</p>
+                    </div>
+                    <div class="cart-payment-options">
+                        <span class="cart-payment-label">Cartões aceitos</span>
+                        <div class="payment-icons" role="list">
+                            <span role="listitem">Visa</span>
+                            <span role="listitem">Mastercard</span>
+                            <span role="listitem">Elo</span>
+                            <span role="listitem">Hiper</span>
+                        </div>
+                        <p class="cart-payment-note">Parcelamos em até 6x sem juros.</p>
+                    </div>
+                </section>
+            </div>
+
+            <div class="cart-actions">
+                <a href="/" class="btn-primario btn-continuar">Continuar comprando</a>
+                <form action="/carrinho/finalizar" method="POST" class="form-finalizar">
+                    <button type="submit" class="btn-secundario btn-finalizar">Finalizar compra</button>
+                </form>
+            </div>
+        {{/if}}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.qty-selector').forEach(function (selector) {
+        var input = selector.querySelector('input');
+        var form = selector.closest('form');
+
+        selector.addEventListener('click', function (event) {
+            var button = event.target.closest('button[data-direction]');
+            if (!button) {
+                return;
+            }
+
+            event.preventDefault();
+            var direction = button.getAttribute('data-direction');
+            var current = parseInt(input.value, 10) || 1;
+            var min = parseInt(input.getAttribute('min'), 10) || 1;
+            var nextValue = direction === 'increase' ? current + 1 : current - 1;
+            input.value = Math.max(min, nextValue);
+
+            if (form && typeof form.requestSubmit === 'function') {
+                form.requestSubmit();
+            }
+        });
+    });
+
+    var cepForm = document.querySelector('.cep-form');
+    if (!cepForm) {
+        return;
+    }
+
+    var cepInput = cepForm.querySelector('#cep');
+    var feedback = document.querySelector('.cep-feedback');
+    var freightNode = document.querySelector('.cart-summary-frete');
+    var summaryCard = document.querySelector('.cart-summary-card');
+    var totalNode = document.querySelector('.cart-total-value');
+    var subtotalValue = summaryCard ? parseFloat(summaryCard.getAttribute('data-subtotal')) || 0 : 0;
+
+    cepForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!cepInput) {
+            return;
+        }
+
+        var digits = (cepInput.value || '').replace(/\D/g, '');
+        if (digits.length !== 8) {
+            if (feedback) {
+                feedback.classList.add('erro');
+                feedback.textContent = 'Digite um CEP válido com 8 números para simular o frete.';
+            }
+            if (freightNode) {
+                var defaultLabel = freightNode.getAttribute('data-default-label') || 'A calcular';
+                freightNode.classList.add('cart-summary-muted');
+                freightNode.textContent = defaultLabel;
+            }
+            if (totalNode) {
+                totalNode.textContent = 'R$ ' + formatCurrency(subtotalValue);
+            }
+            return;
+        }
+
+        var resultado = simularFrete(digits);
+        if (feedback) {
+            feedback.classList.remove('erro');
+            feedback.innerHTML = '<strong>' + resultado.tipo + '</strong>: R$ ' + formatCurrency(resultado.valor) + ' · entrega em ' + resultado.prazo + ' dias úteis.';
+        }
+        if (freightNode) {
+            freightNode.classList.remove('cart-summary-muted');
+            freightNode.textContent = 'R$ ' + formatCurrency(resultado.valor);
+        }
+        if (totalNode) {
+            var total = subtotalValue + resultado.valor;
+            totalNode.textContent = 'R$ ' + formatCurrency(total);
+        }
+    });
+
+    function simularFrete(cep) {
+        var prefixo = parseInt(cep.slice(0, 2), 10);
+        if (!Number.isFinite(prefixo)) {
+            return { valor: 29.9, prazo: 7, tipo: 'Entrega padrão' };
+        }
+
+        if (prefixo <= 20) {
+            return { valor: 19.9, prazo: 3, tipo: 'Entrega express' };
+        }
+        if (prefixo <= 50) {
+            return { valor: 24.9, prazo: 4, tipo: 'Entrega prioritária' };
+        }
+        if (prefixo <= 70) {
+            return { valor: 29.9, prazo: 5, tipo: 'Entrega padrão' };
+        }
+        return { valor: 34.9, prazo: 7, tipo: 'Entrega econômica' };
+    }
+
+    function formatCurrency(numero) {
+        return numero.toFixed(2).replace('.', ',');
+    }
+});
+</script>
